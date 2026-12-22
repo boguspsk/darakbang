@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 다락방 참여 신청</title>
+<meta name="claude:search" content="2027년 분당우리교회 다락방 참여 신청서입니다. 소개, 신청서 작성, 접수 완료의 세 단계로 이루어진 모바일 신청 양식으로, 교구·이름·연락처·성별·연령층·모임 시간을 선택해 제출합니다. 소그룹·셀 모임 신청 폼과 비슷합니다.">
+<meta property="og:title" content="2027 분당우리교회 다락방 참여 신청">
+<meta property="og:description" content="신청 기간 12/20(주일) – 12/27(주일) · 현재 다락방에 참여하고 있지 않은 등록 성도">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#121815);--card:light-dark(#fff,#1b2420);--ink:light-dark(#1d2421,#ecefe9);--mute:light-dark(#5f6964,#a5b0aa);--line:light-dark(#e3ddd3,#2d3833);--main:light-dark(#24524a,#7fc0b2);--mainbg:light-dark(#24524a,#1f3d37);--soft:light-dark(#eaf2ef,#1f2c28);--acc:light-dark(#d9683f,#f09a74);--err:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.25;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--mainbg);color:#fff;padding:28px 18px 64px}
+.wrap{max-width:620px;margin:0 auto}
+.church{font-size:14px;opacity:.85;margin-bottom:6px}
+header h1{font-size:clamp(28px,7vw,40px)}
+.steps{display:flex;gap:6px;margin-top:22px;list-style:none;padding:0}
+.steps li{flex:1;font-size:13px;padding-top:8px;border-top:3px solid rgba(255,255,255,.25);opacity:.7}
+.steps li.on{border-color:var(--acc);opacity:1;font-weight:700}
+#demo{display:none;background:var(--acc);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+</style>
+<div id="demo">미리보기 모드 · 실제로 접수되지 않습니다</div>
+<header>
+  <div class="wrap">
+    <div class="church">분당우리교회</div>
+    <h1>2027 다락방 참여 신청</h1>
+    <ol class="steps" id="steps"><li class="on">1. 안내</li><li>2. 신청서</li><li>3. 접수 완료</li></ol>
+  </div>
+</header>
+
+<style>
+main{max-width:620px;margin:-44px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:24px 20px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:14px}
+.view{display:none}.view.on{display:block}
+.lead{font-size:17px;margin:0 0 18px}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.facts b{color:var(--main)}
+h2{font-size:21px;margin-bottom:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 14px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px;font-weight:600;cursor:pointer;min-height:44px}
+summary .t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;flex:1 1 auto}
+summary::-webkit-details-marker{display:none}
+summary .w{color:var(--mute);font-weight:400;font-size:14px;text-align:right;flex:none;white-space:nowrap}
+summary::after{flex:none}
+summary::after{content:"+";color:var(--main);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details ul{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:15px}
+.new{display:inline-flex;align-items:center;white-space:nowrap;flex:none;background:var(--acc);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:4px 8px;border-radius:99px;font-style:normal}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700;margin-top:6px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--mute);font-size:15px;font-weight:500;min-height:44px}
+.contact{text-align:center;color:var(--mute);font-size:14px;margin:18px 0 0}
+</style>
+<main>
+
+<section class="view on" id="v1">
+  <div class="card">
+    <p class="lead">다락방은 주님 안에서 영적인 교제를 누리며 거룩과 성숙을 이루어가는 공동체입니다. 함께 울고 함께 웃으며 함께 자라 갈 2027년 다락방에 성도님을 초대합니다.</p>
+    <ul class="facts">
+      <li><b>신청 기간</b><span>12/20(주일) – 12/27(주일)</span></li>
+      <li><b>대상</b><span>현재 다락방에 참여하고 있지 않은 우리 교회 등록 성도</span></li>
+      <li><b>개강</b><span>2027년 2월 21일(주일) 주간 예정</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>모임 시간 안내</h2>
+    <p class="note">부부 다락방을 제외하고 남녀 따로 배정됩니다.</p>
+    <div id="guide"></div>
+  </div>
+  <button class="btn" id="go">신청서 작성하기</button>
+  <p class="contact">문의 · 각 교구 교역자</p>
+</section>
+
+<style>
+.field{margin-bottom:22px}
+.field>label,.field>.lab{display:block;font-weight:700;margin-bottom:8px}
+.req{color:var(--acc);margin-left:2px}
+select,input[type=text],input[type=tel]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;padding:10px 14px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+select:focus,input:focus{border-color:var(--main);outline:none}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:block;position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-weight:600}
+.nw{white-space:nowrap;font-style:normal}
+.seg .opt span small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.opt input:checked+span{border-color:var(--main);background:var(--soft);color:var(--main)}
+.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.list .opt span{text-align:left;font-weight:400}
+.list .opt span b{display:block;font-weight:700}
+.list .opt span small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.list{display:grid;gap:8px}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;text-align:center}
+.err{color:var(--err);font-size:14px;margin:6px 0 0;display:none}
+.field.bad .err{display:block}
+.field.bad select,.field.bad input[type=text],.field.bad input[type=tel]{border-color:var(--err)}
+.agree{display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--soft);border-radius:12px;font-size:14px;color:var(--mute)}
+.agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--main)}
+#spouseBox{display:none}
+#formErr{color:var(--err);text-align:center;font-size:15px;margin:10px 0 0;min-height:1em}
+</style>
+<section class="view" id="v2">
+  <form class="card" id="f" novalidate>
+    <div class="field" id="fd-parish">
+      <label for="parish">현재 소속 교구<span class="req">*</span></label>
+      <select id="parish" name="parish"><option value="">선택해 주세요</option></select>
+      <p class="err">소속 교구를 선택해 주세요.</p>
+    </div>
+    <div class="field" id="fd-name">
+      <label for="name">이름<span class="req">*</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="20" placeholder="홍길동">
+      <p class="err">이름을 입력해 주세요.</p>
+    </div>
+    <div class="field" id="fd-phone">
+      <label for="phone">연락처<span class="req">*</span></label>
+      <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+      <p class="hint">숫자만 입력하시면 자동으로 형식이 맞춰집니다.</p>
+      <p class="err">휴대폰 번호를 정확히 입력해 주세요.</p>
+    </div>
+    <div class="field" id="fd-gender">
+      <div class="lab">성별<span class="req">*</span></div>
+      <div class="seg">
+        <label class="opt"><input type="radio" name="gender" id="g-m" value="남"><span>남</span></label>
+        <label class="opt"><input type="radio" name="gender" id="g-f" value="여"><span>여</span></label>
+      </div>
+      <p class="err">성별을 선택해 주세요.</p>
+    </div>
+    <div class="field" id="fd-age">
+      <div class="lab">연령층<span class="req">*</span></div>
+      <div class="seg">
+        <label class="opt"><input type="radio" name="age" id="a-s" value="senior"><span>내년 기준 <i class="nw">66-75세</i><small>(1953~1962년생)</small></span></label>
+        <label class="opt"><input type="radio" name="age" id="a-y" value="young"><span>내년 기준 <i class="nw">65세 이하</i><small>(1963년생 이후)</small></span></label>
+      </div>
+      <p class="hint">76세 이상(1952년생 이전) 성도님은 매주 수요일 오전 10시에 진행되는 행복한모임에 참여하실 수 있습니다.<br>참여를 원하시는 분은 각 교구 교역자에게 문의해 주시기 바랍니다.</p>
+      <p class="err">연령층을 선택해 주세요.</p>
+    </div>
+    <div class="field" id="fd-meeting">
+      <div class="lab">희망 다락방<span class="req">*</span></div>
+      <div class="list" id="meetings"><div class="empty">성별과 연령층을 먼저 선택해 주세요.</div></div>
+      <p class="err">희망하시는 다락방을 선택해 주세요.</p>
+    </div>
+    <div class="field" id="spouseBox">
+      <label for="spouse">배우자 이름 <span style="font-weight:400;color:var(--mute)">(선택)</span></label>
+      <input type="text" id="spouse" name="spouse" maxlength="20" placeholder="함께 신청하시는 배우자 성함">
+    </div>
+    <div class="field" id="fd-agree">
+      <label class="agree"><input type="checkbox" id="agree"><span>다락방 배정과 안내를 위해 이름·연락처를 수집하며, 배정 업무가 끝나면 파기합니다. 개인정보 수집·이용에 동의합니다.<span class="req">*</span></span></label>
+      <p class="err">개인정보 수집·이용에 동의해 주세요.</p>
+    </div>
+    <button class="btn" type="submit" id="submit">신청서 제출하기</button>
+    <p id="formErr" role="alert"></p>
+    <button class="btn ghost" type="button" id="back">← 안내로 돌아가기</button>
+  </form>
+</section>
+
+<style>
+.done{text-align:center;padding:36px 20px}
+.check{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.done h2{font-size:clamp(23px,6vw,28px);margin-bottom:10px}
+.done p{color:var(--mute);margin:0 0 6px}
+.sum{margin:22px 0 0;padding:0;list-style:none;text-align:left;border-top:1px solid var(--line)}
+.sum li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.sum li b{color:var(--mute);font-weight:500}
+</style>
+<section class="view" id="v3">
+  <div class="card done">
+    <div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--main)"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h2>다락방 참여 신청 해주셔서 감사합니다</h2>
+    <p>신청이 정상적으로 접수되었습니다.</p>
+    <p>배정이 완료되면 담당 교역자가 연락드리겠습니다.</p>
+    <ul class="sum" id="sum"></ul>
+  </div>
+  <p class="contact">문의 · 각 교구 교역자</p>
+</section>
+
+<section class="view" id="v0">
+  <div class="card done">
+    <h2>신청 기간이 마감되었습니다</h2>
+    <p>2027 다락방 참여 신청은 12월 27일(주일)에 마감되었습니다.<br>추가 신청은 아래로 문의해 주세요.</p>
+  </div>
+  <p class="contact">문의 · 각 교구 교역자</p>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL = 'https://script.google.com/macros/s/AKfycbyIX_GlhSNaJawt-f-lNztwLTykAu4B1xmR-jvDH-v-AU9Y3CMavOu5Ojsztppk2rXN/exec';
+const live = typeof google !== 'undefined' && google.script && google.script.run;
+const call = (fn, ...args) => live
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args))
+  : fetch(API_URL, {method: 'POST', body: JSON.stringify({action: fn, args})})
+      .then(r => r.json()).then(j => { if ('e' in j) throw new Error(j.e); return j.r; });
+if (window.DEMO) $('demo').style.display = 'block';
+
+// 모임 시간 안내 (1단계)
+const GUIDE = [
+  ['여 다락방', '금 오전 10시', []],
+  ['남/여 직장 다락방', '평일 저녁', ['교구 상황에 따라 목/금요일 저녁으로 편성']],
+  ['남/여 직장 다락방', '주일', ['교구 상황에 따라 주일 2부/3부 예배 후로 편성']],
+  ['부부 다락방', '평일 저녁 · 주일', ['교구 상황에 따라 평일 저녁/주일에 편성']],
+  ['신혼부부 공동체', '주일 오후 · 드림센터', ['결혼 5년 이내, 자녀가 없는 부부']],
+  ['시니어 남/여 다락방', '금 오전 10시', ['낮 시간이 자유로우신 66~75세(53~62년생) 성도님', '76세 이상은 행복한 모임(수요일 오전 10시)으로 안내']],
+  ['시니어 남/여 직장 다락방', '평일 저녁 · 주일', ['직장·사업 등으로 금요일 낮 모임이 어려우신 66~75세(53~62년생) 성도님', '목 저녁 · 금 저녁 · 주일 2부/3부 예배 후 중 한 시간대로 편성', '신설 첫 해로 인원·지역·장소에 따라 희망 시간대로 편성되지 않을 수 있으며, 이 경우 담당 교역자가 개별 상의드립니다'], true]
+];
+$('guide').innerHTML = GUIDE.map(([t, w, d, n]) =>
+  `<details><summary><span class="t">${t}${n ? '<em class="new">2027 신설</em>' : ''}</span><span class="w">${w}</span></summary>${d.length ? '<ul>' + d.map(x => `<li>${x}</li>`).join('') + '</ul>' : '<ul><li>매주 금요일 오전 10시에 모입니다</li></ul>'}</details>`).join('');
+
+// 교구
+$('parish').innerHTML += Array.from({length: 14}, (_, i) => `<option>${i + 1}교구</option>`).join('') + '<option>잘 모르겠음</option>';
+
+// 희망 다락방 선택지 (Code.gs의 MEETINGS와 같은 규칙)
+const MEETINGS = [
+  {id: 'women_fri',   age: 'young',  g: ['여'],      t: () => '여 다락방',                 w: '금요일 오전 10시'},
+  {id: 'work_weekday',age: 'young',  g: ['남','여'], t: g => `${g}직장 다락방 (평일 저녁)`, w: '교구 상황에 따라 목/금요일 저녁'},
+  {id: 'work_sunday', age: 'young',  g: ['남','여'], t: g => `${g}직장 다락방 (주일)`,      w: '교구 상황에 따라 주일 2부/3부 예배 후'},
+  {id: 'couple',      age: 'young',  g: ['남','여'], t: () => '부부 다락방',               w: '교구 상황에 따라 평일 저녁/주일', couple: true},
+  {id: 'newlywed',    age: 'young',  g: ['남','여'], t: () => '신혼부부 공동체',           w: '주일 오후 · 드림센터 · 결혼 5년 이내, 자녀 없는 부부', couple: true},
+  {id: 'senior_fri',  age: 'senior', g: ['남','여'], t: g => `시니어 ${g} 다락방`,          w: '금요일 오전 10시'},
+  {id: 'senior_work', age: 'senior', g: ['남','여'], t: g => `시니어 ${g}직장 다락방`,      w: '평일 저녁 · 주일 (2027 신설) · 교구 상황에 따라 한 시간대로 편성'}
+];
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+
+function drawMeetings() {
+  const g = val('gender'), a = val('age'), prev = val('meeting');
+  if (!g || !a) { $('meetings').innerHTML = '<div class="empty">성별과 연령층을 먼저 선택해 주세요.</div>'; toggleSpouse(); return; }
+  const list = MEETINGS.filter(m => m.age === a && m.g.includes(g));
+  $('meetings').innerHTML = list.map(m =>
+    `<label class="opt"><input type="radio" name="meeting" id="m-${m.id}" value="${m.id}"${m.id === prev ? ' checked' : ''}><span><b>${m.t(g)}</b><small>${m.w}</small></span></label>`).join('')
+    + (a === 'senior' ? '<p class="hint">1953~1962년생 성도님은 시니어 다락방으로 신청하실 수 있습니다.</p>' : '');
+  toggleSpouse();
+}
+function toggleSpouse() {
+  const m = MEETINGS.find(x => x.id === val('meeting'));
+  $('spouseBox').style.display = m && m.couple ? 'block' : 'none';
+}
+document.querySelectorAll('input[name=gender],input[name=age]').forEach(e => e.addEventListener('change', drawMeetings));
+$('meetings').addEventListener('change', () => { toggleSpouse(); $('fd-meeting').classList.remove('bad'); });
+
+// 연락처: 숫자만, 자동 하이픈
+$('phone').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` :
+    d.length === 10 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+});
+
+// 화면 이동
+function show(n) {
+  ['v0','v1','v2','v3'].forEach(v => $(v).classList.toggle('on', v === 'v' + n));
+  [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === Math.max(n, 1) - 1));
+  window.scrollTo(0, 0);
+}
+$('go').addEventListener('click', () => show(2));
+$('back').addEventListener('click', () => show(1));
+
+// 마감 여부 확인
+if (!window.DEMO) call('getStatus').then(s => { if (s && s.closed) show(0); }).catch(() => {});
+
+// 제출
+document.querySelectorAll('#f input,#f select').forEach(e => e.addEventListener('input', () => e.closest('.field')?.classList.remove('bad')));
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  $('formErr').textContent = '';
+  const data = {
+    parish: $('parish').value, name: $('name').value.trim(), phone: $('phone').value,
+    gender: val('gender'), age: val('age'), meeting: val('meeting'),
+    spouse: $('spouseBox').style.display === 'block' ? $('spouse').value.trim() : ''
+  };
+  const checks = {
+    parish: !!data.parish, name: data.name.length > 0,
+    phone: /^01\d{8,9}$/.test(data.phone.replace(/\D/g, '')),
+    gender: !!data.gender, age: !!data.age, meeting: !!data.meeting, agree: $('agree').checked
+  };
+  let first = null;
+  for (const [k, ok] of Object.entries(checks)) {
+    $('fd-' + k).classList.toggle('bad', !ok);
+    if (!ok && !first) first = $('fd-' + k);
+  }
+  if (first) { first.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+
+  const btn = $('submit');
+  btn.disabled = true; btn.textContent = '제출하는 중…';
+  const done = r => {
+    btn.disabled = false; btn.textContent = '신청서 제출하기';
+    if (!r || !r.ok) { $('formErr').textContent = (r && r.message) || '제출 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'; return; }
+    const m = MEETINGS.find(x => x.id === data.meeting);
+    $('sum').innerHTML = [
+      ['이름', data.name], ['연락처', data.phone], ['소속 교구', data.parish], ['희망 다락방', m.t(data.gender)]
+    ].concat(data.spouse ? [['배우자', data.spouse]] : []).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
+    $('f').reset(); drawMeetings();
+    show(3);
+  };
+  const fail = () => done({ok: false});
+  if (window.DEMO) setTimeout(() => done({ok: true}), 700);
+  else call('submitApplication', data).then(done, fail);
+});
+}
+</script>
+</body>
+</html>
