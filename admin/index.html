@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다락방 신청 관리</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d2421;--mute:#66706b;--line:#e3ddd3;--main:#24524a;--soft:#eaf2ef;--acc:#d9683f;--warn:#fff1e8;--err:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hide{display:none!important}
+
+/* 로그인 */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--main)}
+#login form{width:100%;max-width:360px;background:var(--card);border-radius:18px;padding:28px 24px}
+#login h1{margin:0 0 4px;font-size:24px}
+#login p{margin:0 0 20px;color:var(--mute);font-size:14px}
+#login label{display:block;font-weight:700;margin:14px 0 6px}
+#login input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+#login input:focus{border-color:var(--main);outline:none}
+.primary{width:100%;min-height:50px;margin-top:20px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:16px}
+.primary:disabled{opacity:.6}
+#loginErr{color:var(--err);font-size:14px;min-height:1.4em;margin:10px 0 0;text-align:center}
+
+/* 상단 */
+header{background:var(--main);color:#fff;padding:14px 18px}
+.top{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:20px}
+.top small{opacity:.8;margin-left:8px;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button,.tools a{min-height:38px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;text-decoration:none;font-size:14px;display:inline-flex;align-items:center}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+
+/* 교구 칩 */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{flex:none;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px}
+.chip b{margin-left:4px;color:var(--main)}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+.chip.on b{color:#fff}
+.chip.warn{border-color:var(--acc)}
+.chip.warn b{color:var(--acc)}
+.chip.on.warn b{color:#fff}
+
+/* 필터 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters input,.filters select{min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.filters input{flex:1 1 200px}
+
+/* 요약표 */
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card h2{margin:0 0 10px;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--soft)}
+td.z{color:#c9c3b9}
+tfoot td{font-weight:700}
+
+/* 교구 섹션 */
+.parish{margin-bottom:18px}
+.parish>h2{display:flex;align-items:center;gap:8px;font-size:19px;margin:6px 0 10px}
+.parish>h2 span{font-size:14px;color:var(--mute);font-weight:500}
+.parish>h2 button{margin-left:auto;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;font-weight:500}
+.group{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.group h3{margin:0;padding:10px 14px;font-size:15px;background:var(--soft);color:var(--main);display:flex;justify-content:space-between}
+.person{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.person:first-of-type{border-top:0}
+.who b{font-size:16px}
+.who .sp{color:var(--mute);font-size:13px;margin-left:4px}
+.who div{color:var(--mute);font-size:13px}
+.who a{color:var(--ink);text-decoration:none}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ctl select{min-height:36px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);font-size:14px}
+.memo{grid-column:1/-1;display:flex;gap:6px}
+.memo input{flex:1}
+.del{flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mute);font-size:13px}
+.del:hover{border-color:var(--err);color:var(--err)}
+.del.arm{background:var(--err);border-color:var(--err);color:#fff;font-weight:700}
+.del:disabled{opacity:.6}
+.memo input{width:100%;min-height:36px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:14px;background:transparent}
+.memo input:focus{border-style:solid;border-color:var(--main);outline:none}
+.st-연락완료{border-color:#7aa8d8!important}
+.st-배정완료{border-color:var(--main)!important;background:var(--soft)!important}
+.st-보류{border-color:var(--acc)!important}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2421;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+@media(max-width:700px){.person{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="lf" autocomplete="off">
+    <h1>다락방 신청 관리</h1>
+    <p>2027 분당우리교회 다락방 참여 신청 관리자</p>
+    <label for="uid">아이디</label>
+    <input id="uid" type="text" autocomplete="username">
+    <label for="upw">비밀번호</label>
+    <input id="upw" type="password" autocomplete="current-password">
+    <button class="primary" id="lbtn" type="submit">로그인</button>
+    <p id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <div class="top">
+      <h1>다락방 신청 관리<small id="total"></small></h1>
+      <div class="tools">
+        <button id="reload" type="button">새로고침</button>
+        <a id="sheet" href="#" target="_blank" rel="noopener">시트 열기</a>
+        <button id="logout" type="button">로그아웃</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="이름·연락처 검색">
+      <select id="fm"><option value="">모든 다락방</option></select>
+      <select id="fs"><option value="">모든 상태</option></select>
+    </div>
+    <div id="summary"></div>
+    <div id="list"></div>
+  </div>
+</section>
+<div id="toast"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const live = typeof google !== 'undefined' && google.script && google.script.run;
+const ORDER = ['여 다락방 (금요일 오전 10시)','남직장 다락방 (평일 저녁)','여직장 다락방 (평일 저녁)','남직장 다락방 (주일)','여직장 다락방 (주일)','부부 다락방','신혼부부 공동체 (주일 오후, 드림센터)','시니어 남 다락방 (금요일 오전 10시)','시니어 여 다락방 (금요일 오전 10시)','시니어 남직장 다락방 (평일 저녁·주일)','시니어 여직장 다락방 (평일 저녁·주일)'];
+const SHORT = ['여(금)','남직장 평일','여직장 평일','남직장 주일','여직장 주일','부부','신혼부부','시니어 남','시니어 여','시니어 남직장','시니어 여직장'];
+const UNKNOWN = '잘 모르겠음';
+let token = '', D = {rows: [], parishes: [], statuses: []}, cur = '전체';
+try { token = sessionStorage.getItem('dlb_token') || ''; } catch (e) {}
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbyIX_GlhSNaJawt-f-lNztwLTykAu4B1xmR-jvDH-v-AU9Y3CMavOu5Ojsztppk2rXN/exec';
+const call = (fn, ...args) => live
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args))
+  : fetch(API_URL, {method: 'POST', body: JSON.stringify({action: fn, args})})
+      .then(r => r.json()).then(j => { if ('e' in j) throw new Error(j.e); return j.r; });
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
+function fail(e) {
+  if (String(e && e.message).includes('LOGIN')) { logout(); $('loginErr').textContent = '로그인이 만료되었습니다. 다시 로그인해 주세요.'; }
+  else toast('오류: ' + (e && e.message || e));
+}
+
+// 로그인
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginErr').textContent = ''; $('lbtn').disabled = true;
+  try {
+    const r = await call('adminLogin', $('uid').value, $('upw').value);
+    if (!r.ok) { $('loginErr').textContent = r.message; return; }
+    token = r.token; try { sessionStorage.setItem('dlb_token', token); } catch (e) {}
+    $('upw').value = '';
+    await load();
+  } catch (err) { $('loginErr').textContent = err.message; }
+  finally { $('lbtn').disabled = false; }
+});
+function logout() {
+  token = ''; try { sessionStorage.removeItem('dlb_token'); } catch (e) {}
+  $('app').classList.add('hide'); $('login').classList.remove('hide');
+}
+$('logout').addEventListener('click', logout);
+$('reload').addEventListener('click', () => load().then(() => toast('새로고침했습니다')));
+
+async function load() {
+  try {
+    D = await call('adminData', token);
+    $('login').classList.add('hide'); $('app').classList.remove('hide');
+    $('sheet').href = D.sheetUrl;
+    if ($('fs').options.length === 1) $('fs').innerHTML += D.statuses.map(s => `<option>${esc(s)}</option>`).join('');
+    const ms = [...new Set(D.rows.map(r => r.meeting))].sort((a, b) => rank(a) - rank(b));
+    const keep = $('fm').value;
+    $('fm').innerHTML = '<option value="">모든 다락방</option>' + ms.map(m => `<option>${esc(m)}</option>`).join('');
+    $('fm').value = ms.includes(keep) ? keep : '';
+    render();
+  } catch (e) { fail(e); }
+}
+const rank = m => { const i = ORDER.indexOf(m); return i < 0 ? 99 : i; };
+
+function filtered() {
+  const q = $('q').value.trim().replace(/-/g, ''), fm = $('fm').value, fs = $('fs').value;
+  return D.rows.filter(r => (!q || (r.name + r.spouse + r.phone.replace(/-/g, '')).includes(q)) && (!fm || r.meeting === fm) && (!fs || r.status === fs));
+}
+
+function render() {
+  const rows = filtered();
+  $('total').textContent = `전체 ${D.rows.length}명`;
+  const cnt = p => rows.filter(r => r.parish === p).length;
+  const unk = cnt(UNKNOWN);
+  $('chips').innerHTML = [['전체', rows.length]].concat(D.parishes.map(p => [p, cnt(p)])).map(([p, n]) =>
+    `<button class="chip${p === cur ? ' on' : ''}${p === UNKNOWN && n ? ' warn' : ''}" data-p="${esc(p)}">${esc(p === UNKNOWN ? '교구 미확인' : p)}<b>${n}</b></button>`).join('');
+
+  // 전체: 교구 × 다락방 요약표
+  if (cur === '전체') {
+    const cols = ORDER.map((m, i) => [m, SHORT[i]]).filter(([m]) => rows.some(r => r.meeting === m));
+    const extra = [...new Set(rows.map(r => r.meeting))].filter(m => !ORDER.includes(m)).map(m => [m, m]);
+    const all = cols.concat(extra);
+    const body = D.parishes.map(p => {
+      const pr = rows.filter(r => r.parish === p);
+      return `<tr data-p="${esc(p)}"><td>${esc(p === UNKNOWN ? '교구 미확인' : p)}</td>${all.map(([m]) => { const n = pr.filter(r => r.meeting === m).length; return `<td class="${n ? '' : 'z'}">${n || '·'}</td>`; }).join('')}<td><b>${pr.length}</b></td></tr>`;
+    }).join('');
+    $('summary').innerHTML = `<div class="card"><h2>교구별 · 다락방별 신청 현황</h2><div class="scroll"><table><thead><tr><th>교구</th>${all.map(([, s]) => `<th>${esc(s)}</th>`).join('')}<th>합계</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>합계</td>${all.map(([m]) => `<td>${rows.filter(r => r.meeting === m).length}</td>`).join('')}<td>${rows.length}</td></tr></tfoot></table></div></div>`;
+  } else $('summary').innerHTML = '';
+
+  const show = cur === '전체' ? D.parishes : [cur];
+  const html = show.map(p => {
+    const pr = rows.filter(r => r.parish === p);
+    if (!pr.length) return cur === '전체' ? '' : '';
+    const groups = [...new Set(pr.map(r => r.meeting))].sort((a, b) => rank(a) - rank(b));
+    return `<section class="parish"><h2>${esc(p === UNKNOWN ? '교구 미확인' : p)} <span>${pr.length}명${p === UNKNOWN ? ' · 교구를 지정해 주세요' : ''}</span><button data-copy="${esc(p)}" type="button">명단 복사</button></h2>` +
+      groups.map(g => {
+        const gr = pr.filter(r => r.meeting === g);
+        return `<div class="group"><h3><span>${esc(g)}</span><span>${gr.length}명</span></h3>${gr.map(person).join('')}</div>`;
+      }).join('') + '</section>';
+  }).join('');
+  $('list').innerHTML = html || `<div class="empty">${D.rows.length ? '조건에 맞는 신청자가 없습니다.' : '아직 신청자가 없습니다.'}</div>`;
+}
+
+function person(r) {
+  const opt = (list, v, label = x => x) => list.map(x => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(label(x))}</option>`).join('');
+  return `<div class="person" data-row="${r.row}" data-name="${esc(r.name)}">
+    <div class="who"><b>${esc(r.name)}</b>${r.spouse ? `<span class="sp">배우자 ${esc(r.spouse)}</span>` : ''}
+      <div>${esc(r.gender)} · ${esc(r.age)} · 접수 ${esc(r.ts)}</div></div>
+    <div class="who"><a href="tel:${esc(r.phone.replace(/-/g, ''))}">${esc(r.phone)}</a></div>
+    <div class="ctl">
+      <select data-f="parish" aria-label="교구 지정">${opt(D.parishes, r.parish, x => x === UNKNOWN ? '교구 미확인' : x)}</select>
+      <select data-f="status" aria-label="배정 상태" class="st-${esc(r.status.replace(/\s/g, ''))}">${opt(D.statuses, r.status)}</select>
+    </div>
+    <div class="memo"><input data-f="memo" value="${esc(r.memo)}" placeholder="메모 (예: 목요일 저녁 선호, 배정 다락방 이름)" maxlength="300"><button type="button" class="del" data-del>삭제</button></div>
+  </div>`;
+}
+
+// 교구 선택
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-p]');
+  if (c) { cur = c.dataset.p; render(); window.scrollTo(0, 0); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) copyList(cp.dataset.copy);
+  const del = e.target.closest('[data-del]');
+  if (del) removePerson(del);
+});
+
+// 삭제: 한 번 누르면 '정말 삭제?'로 바뀌고, 3초 안에 한 번 더 누르면 삭제
+async function removePerson(btn) {
+  const box = btn.closest('.person'), row = Number(box.dataset.row), name = box.dataset.name;
+  if (!btn.classList.contains('arm')) {
+    btn.classList.add('arm'); btn.textContent = '정말 삭제?';
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('arm'); btn.textContent = '삭제'; }, 3000);
+    return;
+  }
+  clearTimeout(btn._t); btn.disabled = true; btn.textContent = '삭제 중…';
+  try {
+    const res = await call('adminDelete', token, row, name);
+    if (!res.ok) { toast(res.message); return load(); }
+    toast(`${name} 님을 삭제했습니다`);
+    await load();
+  } catch (err) { fail(err); }
+}
+['q', 'fm', 'fs'].forEach(id => $(id).addEventListener('input', render));
+
+// 수정 저장
+$('list').addEventListener('change', async e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const box = e.target.closest('.person'), row = Number(box.dataset.row), name = box.dataset.name;
+  const r = D.rows.find(x => x.row === row); const val = e.target.value;
+  try {
+    const res = await call('adminUpdate', token, row, name, {[f]: val});
+    if (!res.ok) { toast(res.message); return load(); }
+    r[f] = val;
+    toast(f === 'parish' ? `${name} → ${val === UNKNOWN ? '교구 미확인' : val}` : '저장했습니다');
+    if (f !== 'memo') render();
+  } catch (err) { fail(err); }
+});
+
+function copyList(p) {
+  const pr = filtered().filter(r => r.parish === p).sort((a, b) => rank(a.meeting) - rank(b.meeting));
+  const text = ['교구\t희망 다락방\t이름\t배우자\t연락처\t성별\t연령층\t상태\t메모']
+    .concat(pr.map(r => [r.parish, r.meeting, r.name, r.spouse, r.phone, r.gender, r.age, r.status, r.memo].join('\t'))).join('\n');
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(`${pr.length}명 명단을 복사했습니다`), () => toast('복사하지 못했습니다'));
+  else toast(ok ? `${pr.length}명 명단을 복사했습니다 (엑셀에 붙여넣기)` : '복사하지 못했습니다');
+}
+
+if (token) load();
+}
+</script>
+</body>
+</html>
