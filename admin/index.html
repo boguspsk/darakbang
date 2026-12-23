@@ -264,7 +264,6 @@ function dashboard() {
   const unk = b.filter(r => r.parish === UNKNOWN).length, stale = b.filter(isStale).length, hold = c('보류');
   const todo = `<div class="card todo"><h2>지금 챙길 일</h2>
     <button type="button" data-todo="unknown"><span><i class="ti ti-map-pin-question" style="color:#BA7517" aria-hidden="true"></i> 교구 미확인</span><b>${unk}명</b></button>
-    <button type="button" data-todo="stale"><span><i class="ti ti-clock" style="color:#5E5E5E" aria-hidden="true"></i> ${STALE_DAYS}일 넘게 연락 전</span><b>${stale}명</b></button>
     <button type="button" data-todo="hold"><span><i class="ti ti-player-pause" style="color:#BA7517" aria-hidden="true"></i> 보류 중</span><b>${hold}명</b></button></div>`;
   return `<div class="kpi">${kpi}</div>${overall}<div class="cols"><div class="card"><h2>교구별 진행 <span style="font-weight:400;font-size:13px;color:var(--mute)">막대 길이 = 인원, 초록 = 배정 완료</span></h2>${rowsHtml}</div>${todo}</div>`;
 }
@@ -313,7 +312,7 @@ function person(r) {
   const agoTxt = ago === null ? '' : ago === 0 ? ' (오늘)' : ` (${ago}일 전)`;
   return `<div class="person" data-row="${r.row}" data-name="${esc(r.name)}" style="border-left-color:${m.c}">
     <div class="who"><b>${esc(r.name)}</b><span class="pill" style="background:${m.bg};color:${m.fg}"><i class="ti ${m.ic}" aria-hidden="true"></i>${esc(r.status)}</span>${r.spouse ? `<span class="sp">배우자 ${esc(r.spouse)}</span>` : ''}
-      <div>${esc(r.gender)} · ${esc(r.age)} · 접수 ${esc(r.ts)}${agoTxt}${isStale(r) ? ` <span style="color:#854F0B;font-weight:600">· 연락 필요</span>` : ''}</div></div>
+      <div>${esc(r.gender)} · ${esc(r.age)} · 접수 ${esc(r.ts)}${agoTxt}</div></div>
     <div class="who"><a href="tel:${esc(r.phone.replace(/-/g, ''))}">${esc(r.phone)}</a></div>
     <div class="ctl">
       <select data-f="parish" aria-label="교구 지정">${opt(D.parishes, r.parish, x => x === UNKNOWN ? '교구 미확인' : x)}</select>
