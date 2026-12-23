@@ -290,6 +290,9 @@ function render() {
     $('summary').innerHTML = note + dashboard() + `<div class="card"><h2>교구별 · 다락방별 신청 현황</h2><div class="scroll"><table><thead><tr><th>교구</th>${all.map(([, s]) => `<th>${esc(s)}</th>`).join('')}<th>합계</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>합계</td>${all.map(([m]) => `<td>${rows.filter(r => r.meeting === m).length}</td>`).join('')}<td>${rows.length}</td></tr></tfoot></table></div></div>`;
   } else $('summary').innerHTML = note;
 
+  // 전체 화면: 그래프·현황표까지만. 상태 카드·챙길 일·검색으로 걸러 볼 때만 아래 명단을 보여 줍니다.
+  const filtering = $('fs').value || special || $('q').value.trim();
+  if (cur === '전체' && !filtering) { $('list').innerHTML = ''; return; }
   const show = cur === '전체' ? D.parishes : [cur];
   const html = show.map(p => {
     const pr = rows.filter(r => r.parish === p);
